@@ -79,6 +79,8 @@
       font-family: var(--font-sans);
       font-size: 16px;
       line-height: 1.5;
+      max-width: 100%;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
     }
@@ -86,6 +88,8 @@
     body {
       margin: 0;
       min-height: 100dvh;
+      max-width: 100%;
+      overflow-x: hidden;
       background-color: var(--bg-paper);
       background-image:
         radial-gradient(rgba(26, 26, 26, 0.095) 1px, transparent 1px),
@@ -94,7 +98,6 @@
       color: var(--ink-primary);
       display: flex;
       flex-direction: column;
-      padding-bottom: 112px;
     }
 
     .tabular {
@@ -134,8 +137,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
       border-bottom: 1px solid var(--border-hairline);
     }
 
@@ -188,29 +191,33 @@
       position: sticky;
       top: 0;
       z-index: 40;
+      width: 100%;
       background: rgba(246, 245, 240, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-hairline);
       box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.7), 0 4px 16px -6px rgba(26, 26, 26, 0.08);
-      padding: 10px 20px;
+      padding-block: 8px;
     }
 
     .topbar-inner {
-      max-width: 1260px;
+      max-width: 1320px;
+      width: 100%;
       margin: 0 auto;
+      padding-inline: clamp(16px, 2.5vw, 32px);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 8px 14px;
       flex-wrap: wrap;
     }
 
     .brand-cluster {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px 10px;
       flex-wrap: wrap;
       min-width: 0;
+      max-width: 100%;
     }
 
     .spec-tag {
@@ -221,7 +228,7 @@
       color: var(--ink-primary);
       display: inline-flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       white-space: nowrap;
       padding: 5px 10px;
       background: var(--surface-card);
@@ -243,11 +250,11 @@
     .readiness-module {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       background: var(--surface-recessed);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-sm);
-      padding: 5px 12px;
+      padding: 4px 10px;
       box-shadow: var(--shadow-well);
     }
 
@@ -262,7 +269,7 @@
     }
 
     .readiness-bar {
-      width: 78px;
+      width: 72px;
       height: 8px;
       background: rgba(26, 26, 26, 0.13);
       border-radius: 99px;
@@ -284,7 +291,7 @@
       font-variant-numeric: tabular-nums;
       font-size: var(--text-body);
       font-weight: 700;
-      min-width: 3.6ch;
+      min-width: 3.4ch;
       text-align: right;
       color: var(--ink-primary);
     }
@@ -294,16 +301,20 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+      min-width: 0;
+      max-width: 100%;
     }
 
     /* Recessed Segmented Selector Well */
     .segmented {
       display: inline-flex;
+      flex-wrap: wrap;
+      max-width: 100%;
       background: var(--surface-recessed);
       border: 1px solid var(--border-hairline);
       border-radius: 8px;
       padding: 3px;
-      gap: 2px;
+      gap: 3px;
       box-shadow: var(--shadow-well);
     }
 
@@ -316,11 +327,12 @@
       font-family: var(--font-sans);
       font-size: var(--text-sm);
       font-weight: 500;
-      padding: 5px 11px;
-      min-block-size: 30px;
+      padding: 5px 10px;
+      min-block-size: 28px;
       border-radius: 5px;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 1;
       transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), box-shadow 160ms var(--ease-out), border-color 160ms var(--ease-out);
     }
 
@@ -350,12 +362,14 @@
       font-family: var(--font-sans);
       font-size: var(--text-sm);
       font-weight: 500;
-      padding: 6px 11px;
-      min-block-size: 32px;
+      padding: 5px 10px;
+      min-block-size: 30px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
       box-shadow: var(--shadow-keycap);
       transition: transform 140ms var(--ease-out), background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
     }
@@ -429,12 +443,14 @@
       line-height: 1.45;
     }
 
-    /* Main Workbench Canvas */
+    /* Main Workbench Canvas (120px bottom clearance above fixed dock) */
     .workbench {
       width: 100%;
-      max-width: 1260px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 20px 20px 36px;
+      padding-inline: clamp(16px, 2.5vw, 32px);
+      padding-top: 14px;
+      padding-bottom: 120px;
       flex: 1;
     }
 
@@ -450,9 +466,9 @@
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 18px;
-      padding-bottom: 14px;
+      gap: 10px 16px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--border-hairline);
       flex-wrap: wrap;
     }
@@ -460,12 +476,14 @@
     .station-title-block {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 3px;
+      min-width: 0;
+      flex: 1 1 420px;
     }
 
     .station-header h1 {
       margin: 0;
-      font-size: clamp(1.42rem, 2.2vw, 1.8rem);
+      font-size: clamp(1.32rem, 2.0vw, 1.65rem);
       font-weight: 700;
       letter-spacing: -0.03em;
       line-height: 1.15;
@@ -473,14 +491,14 @@
     }
 
     .station-subtitle {
-      margin: 2px 0 0;
-      font-size: var(--text-body);
+      margin: 1px 0 0;
+      font-size: 0.875rem;
       color: var(--ink-muted);
-      max-width: 66ch;
+      max-width: 68ch;
     }
 
     h2 {
-      margin: 0 0 6px;
+      margin: 0 0 5px;
       font-size: var(--text-heading);
       font-weight: 600;
       letter-spacing: -0.02em;
@@ -496,7 +514,7 @@
     }
 
     p {
-      margin: 0 0 10px;
+      margin: 0 0 8px;
       font-size: var(--text-body);
       max-width: 65ch;
       color: var(--ink-secondary);
@@ -506,8 +524,9 @@
     .panel-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
-      gap: 20px;
+      gap: 18px;
       align-items: start;
+      width: 100%;
     }
 
     .panel-grid.equal {
@@ -519,8 +538,9 @@
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-ceramic);
-      padding: 20px;
+      padding: 16px 18px;
       position: relative;
+      min-width: 0;
     }
 
     /* Recessed Warm-Stone Instrument Wells */
@@ -536,17 +556,17 @@
     .divider {
       height: 1px;
       background: linear-gradient(90deg, transparent 0%, var(--border-hairline) 8%, var(--border-hairline) 92%, transparent 100%);
-      margin: 16px 0;
+      margin: 14px 0;
     }
 
-    /* Station 1: Recessed 3D Studio Maquette Bay + HTML Callout Pins */
+    /* Station 1: Recessed 3D Studio Maquette Bay + In-Viewport HUD Fader */
     .stage-wrap {
       position: relative;
       width: 100%;
-      height: 430px;
+      height: 416px;
       border-radius: var(--radius-md);
       background:
-        radial-gradient(ellipse at 50% 24%, #F4F2EB 0%, #E7E4DB 62%, #DDD9CE 100%);
+        radial-gradient(ellipse at 50% 34%, #F2F0E8 0%, #E3E0D6 64%, #D7D3C7 100%);
       border: 1px solid var(--border-hairline);
       box-shadow: var(--shadow-well);
       overflow: hidden;
@@ -559,6 +579,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       pointer-events: none;
       z-index: 4;
     }
@@ -570,12 +591,117 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--ink-muted);
-      background: rgba(252, 251, 248, 0.84);
-      backdrop-filter: blur(6px);
+      background: rgba(252, 251, 248, 0.86);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border-hairline);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 2px 6px rgba(26, 26, 26, 0.06);
       padding: 4px 8px;
       border-radius: 5px;
+    }
+
+    /* Sleek Glassmorphic In-Viewport Bottom HUD Bar (Explode View Fader + Micro Actions) */
+    .stage-hud-bottom {
+      position: absolute;
+      inset: auto 10px 10px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .hud-fader-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px;
+      border-radius: 99px;
+      background: rgba(252, 251, 248, 0.86);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(26, 26, 26, 0.14);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        0 6px 18px -4px rgba(26, 26, 26, 0.16);
+      min-width: 240px;
+      max-width: 100%;
+    }
+
+    .hud-fader-pill label {
+      font-family: var(--font-mono);
+      font-size: var(--text-index);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .hud-fader-pill input[type="range"] {
+      width: 120px;
+      min-width: 84px;
+      height: 6px;
+    }
+
+    .hud-fader-pill input[type="range"]::-webkit-slider-thumb {
+      width: 18px;
+      height: 18px;
+    }
+
+    .hud-fader-pill input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+    }
+
+    .hud-fader-readout {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent-terracotta-text);
+      min-width: 3.4ch;
+      text-align: right;
+    }
+
+    .hud-actions-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-mini-btn {
+      appearance: none;
+      background: rgba(252, 251, 248, 0.86);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(26, 26, 26, 0.16);
+      border-radius: 99px;
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: var(--text-index);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 10px;
+      min-block-size: 30px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        0 4px 12px -4px rgba(26, 26, 26, 0.14);
+      transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), transform 140ms var(--ease-out);
+    }
+
+    .hud-mini-btn:hover {
+      background: #FFFFFF;
+      border-color: var(--accent-terracotta);
+    }
+
+    .hud-mini-btn:active {
+      transform: translateY(1px);
     }
 
     .stage-canvas {
@@ -663,27 +789,6 @@
     .callout-pin[aria-pressed="true"] .callout-pin-dot {
       background: var(--accent-terracotta);
       box-shadow: 0 0 8px rgba(217, 107, 67, 0.9);
-    }
-
-    .stage-controls-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 12px;
-      padding: 10px 12px;
-      background: var(--surface-recessed);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-well);
-      flex-wrap: wrap;
-    }
-
-    .stage-btn-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
     }
 
     .slider-group {
@@ -824,7 +929,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      padding: 11px 0;
+      padding: 9px 0;
       border-bottom: 1px solid var(--border-hairline);
     }
 
@@ -2086,7 +2191,7 @@
     @media (max-width: 600px) {
       .topbar {
         position: static;
-        padding: 10px 12px;
+        padding-block: 8px;
       }
       .topbar-inner {
         gap: 8px;
@@ -2102,10 +2207,15 @@
         flex-wrap: wrap;
       }
       .workbench {
-        padding: 14px 12px 24px;
+        padding-top: 12px;
+        padding-bottom: 120px;
       }
       .stage-wrap {
-        height: 330px;
+        height: 340px;
+      }
+      .hud-fader-pill {
+        min-width: 0;
+        flex: 1 1 200px;
       }
       .callout-pin {
         font-size: 9px;
@@ -2207,8 +2317,11 @@
         <button type="button" class="utility-btn" id="undoBtn" disabled title="Undo last change (Cmd/Ctrl+Z)">
           Undo <span class="kbd">Z</span>
         </button>
+        <button type="button" class="utility-btn" id="shareTopBtn" title="Copy shareable setup URL (#hash)">
+          Share setup
+        </button>
         <button type="button" class="utility-btn danger-subtle" id="resetBtn" title="Clear localStorage and URL state">
-          Reset Local Data
+          Reset local data
         </button>
       </div>
     </div>
@@ -2260,20 +2373,20 @@
                 <span class="callout-pin-dot" aria-hidden="true"></span>05 CONNECTORS
               </button>
             </div>
+            <!-- In-Viewport Glassmorphic Explode View HUD Fader + Camera Controls -->
+            <div class="stage-hud-bottom" id="stageHudBottom">
+              <div class="hud-fader-pill">
+                <label for="explodeSlider">Explode View</label>
+                <input type="range" id="explodeSlider" min="0" max="100" value="35">
+                <span class="hud-fader-readout" id="explodeReadout">35%</span>
+              </div>
+              <div class="hud-actions-pill">
+                <button type="button" class="hud-mini-btn" id="toggleMotionBtn">Pause motion</button>
+                <button type="button" class="hud-mini-btn" id="resetOrbitBtn">Reset camera</button>
+              </div>
+            </div>
             <!-- Crisp SVG Fallback if WebGL is unavailable -->
             <svg id="dioramaFallback" class="stage-svg-fallback" viewBox="0 0 640 430" role="img" aria-label="Isometric fallback diagram of five Claude Duet security layers"></svg>
-          </div>
-
-          <div class="stage-controls-bar">
-            <div class="slider-group">
-              <label for="explodeSlider">Explode View</label>
-              <input type="range" id="explodeSlider" min="0" max="100" value="35">
-              <span class="mono tabular" id="explodeReadout">35%</span>
-            </div>
-            <div class="stage-btn-group">
-              <button type="button" class="utility-btn" id="toggleMotionBtn">Pause motion</button>
-              <button type="button" class="utility-btn" id="resetOrbitBtn">Reset camera</button>
-            </div>
           </div>
 
           <div class="layer-strip" role="group" aria-label="Select architecture layer">
@@ -3695,7 +3808,7 @@
         if ('environmentIntensity' in scene) scene.environmentIntensity = 0.72;
 
         const aspect = stage.clientWidth / Math.max(stage.clientHeight, 1);
-        const frustum = 7.4;
+        const frustum = 7.5;
         const camera = new THREE.OrthographicCamera(
           (-frustum * aspect) / 2,
           (frustum * aspect) / 2,
@@ -3704,14 +3817,14 @@
           0.1,
           100
         );
-        camera.position.set(11.2, 10.2, 11.2);
-        camera.lookAt(0, -0.18, 0);
+        camera.position.set(11.0, 9.6, 11.0);
+        camera.lookAt(0, -0.74, 0);
 
         // 3-Point Studio Light Rig
-        const hemiFill = new THREE.HemisphereLight(0xFFFDF8, 0xD2CDC0, 0.85);
+        const hemiFill = new THREE.HemisphereLight(0xFFFDF8, 0xCCC7BA, 0.85);
         scene.add(hemiFill);
 
-        const warmKey = new THREE.DirectionalLight(0xFFF6EA, 2.05);
+        const warmKey = new THREE.DirectionalLight(0xFFF6EA, 2.1);
         warmKey.position.set(7.5, 14.0, 6.8);
         warmKey.castShadow = true;
         warmKey.shadow.mapSize.width = 2048;
@@ -3735,25 +3848,32 @@
         scene.add(root);
         diorama.root = root;
 
-        // Shared Studio PBR Materials
+        // Shared Studio PBR Materials (high architectural contrast)
         const ceramicPlinthMat = new THREE.MeshPhysicalMaterial({
-          color: 0xEAE7DF,
-          roughness: 0.84,
-          metalness: 0.02,
-          clearcoat: 0.05,
-          clearcoatRoughness: 0.75
+          color: 0xD6D3CB,
+          roughness: 0.85,
+          metalness: 0.04,
+          clearcoat: 0.04,
+          clearcoatRoughness: 0.78
         });
-        const brushedAlumMat = new THREE.MeshPhysicalMaterial({
-          color: 0xDCD8CE,
-          metalness: 0.35,
-          roughness: 0.40,
-          clearcoat: 0.12,
+        const graphiteTrimMat = new THREE.MeshPhysicalMaterial({
+          color: 0x3A3D40,
+          metalness: 0.32,
+          roughness: 0.44,
+          clearcoat: 0.14,
           clearcoatRoughness: 0.35
         });
+        const brushedAlumMat = new THREE.MeshPhysicalMaterial({
+          color: 0xE2DFD7,
+          metalness: 0.35,
+          roughness: 0.38,
+          clearcoat: 0.14,
+          clearcoatRoughness: 0.32
+        });
         const darkAnodizedMat = new THREE.MeshPhysicalMaterial({
-          color: 0x292825,
-          metalness: 0.25,
-          roughness: 0.48
+          color: 0x2B2D30,
+          metalness: 0.28,
+          roughness: 0.45
         });
         const terracottaMat = new THREE.MeshPhysicalMaterial({
           color: 0xD96B43,
@@ -3776,19 +3896,26 @@
         });
 
         // ------------------------------------------------------------
-        // MATTE CERAMIC BASEPLATE + DRAFTING GRID + REAL CONTACT SHADOWS
+        // MATTE STONE-SLATE BASEPLATE (#D6D3CB) + GRAPHITE TRIM (#3A3D40) + CONTACT SHADOWS (0.22)
         // ------------------------------------------------------------
-        const BASE_TOP_Y = -2.14;
-        const baseplateGeo = createBeveledSlabGeometry(THREE, 5.15, 5.15, 0.22, 0.44, 0.045);
+        const BASE_TOP_Y = -1.90;
+        const baseplateGeo = createBeveledSlabGeometry(THREE, 4.66, 4.66, 0.20, 0.40, 0.04);
         const baseplate = new THREE.Mesh(baseplateGeo, ceramicPlinthMat);
-        baseplate.position.y = BASE_TOP_Y - 0.11;
+        baseplate.position.y = BASE_TOP_Y - 0.10;
         baseplate.receiveShadow = true;
         root.add(baseplate);
 
+        // Warm-graphite anodized perimeter trim bezel wrapping baseplate
+        const baseTrimGeo = createFrameCollarGeometry(THREE, 4.78, 4.78, 4.46, 4.46, 0.21, 0.42, 0.025);
+        const baseTrim = new THREE.Mesh(baseTrimGeo, graphiteTrimMat);
+        baseTrim.position.y = BASE_TOP_Y - 0.105;
+        baseTrim.receiveShadow = true;
+        root.add(baseTrim);
+
         // Subtle architectural drafting grid etched on baseplate
         const gridPts = [];
-        const gridHalf = 2.15;
-        const gridStep = 0.43;
+        const gridHalf = 1.98;
+        const gridStep = 0.44;
         for (let g = -gridHalf; g <= gridHalf + 0.01; g += gridStep) {
           gridPts.push(new THREE.Vector3(g, BASE_TOP_Y + 0.002, -gridHalf), new THREE.Vector3(g, BASE_TOP_Y + 0.002, gridHalf));
           gridPts.push(new THREE.Vector3(-gridHalf, BASE_TOP_Y + 0.002, g), new THREE.Vector3(gridHalf, BASE_TOP_Y + 0.002, g));
@@ -3796,14 +3923,14 @@
         const gridGeo = new THREE.BufferGeometry().setFromPoints(gridPts);
         const gridLines = new THREE.LineSegments(
           gridGeo,
-          new THREE.LineBasicMaterial({ color: 0xC4BFB2, transparent: true, opacity: 0.45 })
+          new THREE.LineBasicMaterial({ color: 0x8F8C84, transparent: true, opacity: 0.42 })
         );
         root.add(gridLines);
 
-        // Real Contact Shadow Catcher (ShadowMaterial opacity 0.14)
+        // Real Contact Shadow Catcher (ShadowMaterial opacity 0.22 for crisp pop)
         const shadowPlane = new THREE.Mesh(
-          new THREE.PlaneGeometry(5.0, 5.0),
-          new THREE.ShadowMaterial({ opacity: 0.14 })
+          new THREE.PlaneGeometry(4.55, 4.55),
+          new THREE.ShadowMaterial({ opacity: 0.22 })
         );
         shadowPlane.rotation.x = -Math.PI / 2;
         shadowPlane.position.y = BASE_TOP_Y + 0.004;
@@ -3814,7 +3941,7 @@
         const guideCorners = [[-1.36, 1.36], [1.36, 1.36], [-1.36, -1.36], [1.36, -1.36]];
         const socketRingGeo = new THREE.TorusGeometry(0.085, 0.022, 10, 24);
         guideCorners.forEach(([gx, gz]) => {
-          const ring = new THREE.Mesh(socketRingGeo, brushedAlumMat);
+          const ring = new THREE.Mesh(socketRingGeo, graphiteTrimMat);
           ring.rotation.x = Math.PI / 2;
           ring.position.set(gx, BASE_TOP_Y + 0.012, gz);
           root.add(ring);
@@ -3840,10 +3967,10 @@
             clearcoatRoughness: 0.65
           });
 
-        // LAYER 0: Embedded Live Dashboard & Single Running Thread
+        // LAYER 0: Embedded Live Dashboard & Single Running Thread (crisp porcelain white)
         {
           const group = new THREE.Group();
-          const primaryMat = makeCeramicMat(0xF5F2EA, 0.78, 0.03);
+          const primaryMat = makeCeramicMat(0xFAF8F3, 0.76, 0.02);
           const body = new THREE.Mesh(createBeveledSlabGeometry(THREE, 2.78, 2.78, 0.30, 0.32, 0.048), primaryMat);
           body.castShadow = true;
           body.receiveShadow = true;
@@ -4236,14 +4363,14 @@
             const sx = (projVec.x * 0.5 + 0.5) * w;
             const sy = (-projVec.y * 0.5 + 0.5) * h;
             const isRight = idx % 2 === 0;
-            const clampedX = Math.max(8, Math.min(w - 118, isRight ? sx + 6 : sx - 112));
-            const clampedY = Math.max(38, Math.min(h - 24, sy));
+            const clampedX = Math.max(10, Math.min(w - 122, isRight ? sx + 6 : sx - 114));
+            const clampedY = Math.max(40, Math.min(h - 60, sy));
             pin.style.transform = `translate3d(${clampedX.toFixed(1)}px, ${clampedY.toFixed(1)}px, 0) translateY(-50%)`;
           });
         }
 
         function updateGuideLineHeights() {
-          const topY = diorama.meshes[0]?.group.position.y ?? 1.4;
+          const topY = diorama.meshes[0]?.group.position.y ?? 1.54;
           const spanTop = topY + 0.32;
           diorama.guideLines.forEach((g) => {
             const pos = g.line.geometry.attributes.position;
@@ -4252,7 +4379,7 @@
             g.line.computeLineDistances();
           });
           if (diorama.conduitMesh) {
-            const bottomY = diorama.meshes[4]?.group.position.y ?? -1.4;
+            const bottomY = diorama.meshes[4]?.group.position.y ?? -0.94;
             const totalSpan = Math.max(0.4, topY - bottomY);
             diorama.conduitMesh.scale.y = totalSpan / 3.0;
             diorama.conduitMesh.position.y = (topY + bottomY) * 0.5;
@@ -4275,8 +4402,8 @@
           root.rotation.y = diorama.orbitYaw;
           root.rotation.x = diorama.orbitPitch;
 
-          const topY = diorama.meshes[0]?.group.position.y ?? 1.4;
-          const bottomY = diorama.meshes[4]?.group.position.y ?? -1.4;
+          const topY = diorama.meshes[0]?.group.position.y ?? 1.54;
+          const bottomY = diorama.meshes[4]?.group.position.y ?? -0.94;
 
           diorama.particles.forEach((p) => {
             if (p.kind === 'amber') p.mesh.visible = state.connectors.m365Write && !reduce;
@@ -4315,8 +4442,8 @@
       }
       if (!diorama.ready) return;
 
-      const spread = 0.50 + (state.explode / 100) * 0.54;
-      const guideOpacity = state.explode <= 2 ? 0.08 : 0.16 + (state.explode / 100) * 0.52;
+      const spread = 0.46 + (state.explode / 100) * 0.46;
+      const guideOpacity = state.explode <= 2 ? 0.08 : 0.18 + (state.explode / 100) * 0.52;
 
       if (diorama.guideMat) {
         if (window.gsap && !REDUCED_MOTION()) {
@@ -4327,7 +4454,7 @@
       }
 
       diorama.meshes.forEach((item, idx) => {
-        const y = (2 - idx) * spread + 0.05;
+        const y = (2 - idx) * spread + 0.30;
         const isSelected = state.selectedLayer === idx;
         if (item.primaryMat && item.primaryMat.emissive) {
           item.primaryMat.emissive.setHex(isSelected ? 0xD96B43 : 0x000000);
@@ -5067,6 +5194,8 @@
       document.getElementById('modePlainBtn').addEventListener('click', () => toggleMode('plain'));
       document.getElementById('modeHoodBtn').addEventListener('click', () => toggleMode('hood'));
       document.getElementById('undoBtn').addEventListener('click', performUndo);
+      document.getElementById('shareTopBtn')?.addEventListener('click', shareSetupUrl);
+      document.getElementById('stageHudBottom')?.addEventListener('pointerdown', (e) => e.stopPropagation());
       document.getElementById('resetBtn').addEventListener('click', () => {
         document.getElementById('resetDialog').showModal();
       });
